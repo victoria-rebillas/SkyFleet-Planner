@@ -161,7 +161,7 @@ print(vuelos_df.describe())
 plt.figure(figsize=(12, 6))
 sns.lineplot(x='fecha', y='demanda_real',
              hue='destino', data=vuelos_df[vuelos_df['destino'].isin(['PMI', 'IBZ', 'MAH'])],
-             ci=None)
+             errorbar=None)
 plt.title('Demanda por destino a lo largo del año')
 plt.xlabel('Fecha')
 plt.ylabel('Demanda (pasajeros)')
