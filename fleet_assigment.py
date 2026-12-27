@@ -88,12 +88,12 @@ def optimizar_asignacion_flota(predicciones_demanda, origen='BCN'):
     # Crear el problema de optimización
     prob = pl.LpProblem("Asignacion_Flota", pl.LpMaximize)
 
-    # Variables de decisión: x[avion][ruta] = 1 si el avión se asigna a la ruta, 0 en caso contrario
-    x = pl.LpVariable.dicts("Asignacion",
-                            [(t, r) for t in tipos_avion for r in rutas],
-                            lowBound=0,
-                            upBound=1,
-                            cat=pl.LpInteger)
+    # x[t, r] vale 1 si se asigna un avión de tipo t a la ruta r.
+    x = {
+        (t, r): prob.add_variable(f"Asignacion_{t}_{r}", cat=pl.LpBinary)
+        for t in tipos_avion
+        for r in rutas
+    }
 
     # Función objetivo: maximizar ingresos - costos
     ingresos = []
@@ -129,12 +129,12 @@ def optimizar_asignacion_flota(predicciones_demanda, origen='BCN'):
         prob += pl.lpSum(x[(t, r)] for t in tipos_avion) <= 1, f"Maximo_Un_Avion_{r}"
 
     # Resolver el problema
-    prob.solve(pl.PULP_CBC_CMD(msg=False))
+    solucion = prob.solve(pl.COIN_CMD(msg=False, gapRel=0, gapAbs=0))
 
-    print(f"Estado de la optimización: {pl.LpStatus[prob.status]}")
+    print(f"Estado de la optimización: {solucion.status_str}")
 
     # Presentar resultados
-    if prob.status == 1:  # Optimal
+    if solucion.status == pl.LpSolveStatus.Optimal:
         print("\nAsignación óptima de flota:")
 
         resultados = []
