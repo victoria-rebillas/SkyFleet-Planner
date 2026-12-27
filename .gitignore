@@ -1,0 +1,10 @@
+.venv*/
+.idea/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/*.csv
+models/*.pkl
+reports/figures/*.png
+
+.local-backup/
