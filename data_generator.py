@@ -1,10 +1,10 @@
 import numpy as np
 import pandas as pd
-from datetime import datetime, timedelta
+from datetime import timedelta
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-# Configurar la semilla aleatoria para reproducibilidad
+
 np.random.seed(42)
 
 
@@ -19,7 +19,7 @@ def generate_flight_data(start_date='2023-01-01', end_date='2023-12-31'):
     # Crear un rango de fechas
     date_range = pd.date_range(start=start, end=end, freq='D')
 
-    # Destinos populares desde Barcelona (base de Volotea)
+    # Destinos populares desde Barcelona
     origins = ['BCN']
     destinations = ['PMI', 'IBZ', 'MAH', 'ALC', 'SVQ', 'BIO', 'OVD', 'VLC', 'AGP', 'TFS']
 
